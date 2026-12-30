@@ -92,33 +92,6 @@ function draw() {
     text(action, 580, 42);
 }
 
-function towersOfHanoi(n){
-    // Minimum number of moves (2^n) - 1
-    totalMoves = (1 << n) - 1;
-
-    // Draw size (adjusts the size of all disks so that they fit within a 150x300 space)
-    towerWidth = 150/n;
-    towerHeight = 300/n;
-
-    // Initialize values
-    towers = [[],[],[]];
-    colors = {};
-    actualMove = 1;
-
-    // flip the dest and aux tower if n is even
-    if(n%2===0){
-        src=0,aux=2,dest=1;
-    }else{
-        src=0,aux=1,dest=2;
-    }
-
-    // initialize the values ​​for the source tower
-    // initialize disk colors
-    for(let i = n;i>0;i--){towers[src].push(i);
-        colors[i] = color(random(20,255),random(20,255),random(20,255));
-    }
-}
-
 function nextStep(){
     // If the actual step is equal to the 3rd tower
     if(actualMove%3===0){
