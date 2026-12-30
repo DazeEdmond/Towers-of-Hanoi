@@ -3,7 +3,9 @@ Interactive program for visualizing the Towers of Hanoi problem and manually int
 
 ## Rules
 1-Only one disk may be moved at a time.
+
 2-Each move consists of taking the upper disk from one of the stacks and placing it on top of another stack or on an empty rod.
+
 3-No disk may be placed on top of a disk that is smaller than it.
 
 ## History
@@ -25,5 +27,7 @@ or that the priests or monks may make only one move per day.
 
 ## reference sources
 1-https://en.wikipedia.org/wiki/Tower_of_Hanoi
+
 2-https://medium.com/ds-algo-for-novice/tower-of-hanoi-recursive-and-iterative-approach-4c562f571e25
+
 3-https://www.geeksforgeeks.org/dsa/iterative-tower-of-hanoi/
