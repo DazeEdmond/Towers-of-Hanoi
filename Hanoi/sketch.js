@@ -2,7 +2,7 @@ let labels = ["Source","Auxiliar","Destiny"];
 let towers;
 let src,aux,dest;
 let totalMoves = 0;
-let actualMove = 0;
+let actualMove = 0n;
 let action = "None";
 
 let towerWidth;
@@ -86,7 +86,8 @@ function draw() {
 
     text("Actual values", 360, 22);
     text("Minimum amount of steps: "+str(totalMoves), 300, 42);
-    text("Step: "+str(max(0,actualMove-1)), 300, 62);
+    if(actualMove!=0)text("Step: "+str(actualMove-1n), 300, 62);
+    else text("Step: 0", 300, 62);
 
     text("Actions", 650, 22);
     text(action, 580, 42);
@@ -94,11 +95,11 @@ function draw() {
 
 function nextStep(){
     // If the actual step is equal to the 3rd tower
-    if(actualMove%3===0){
+    if(actualMove%3n==0){
         moveDisk(aux,dest);
     }else 
     // If the actual step is equal to the 1st tower
-    if(actualMove%3===1){
+    if(actualMove%3n==1){
         moveDisk(src,dest);
     }else
     // If the actual step is equal to the 2nd tower
@@ -130,7 +131,7 @@ function setValues(){
     // Disks
     let n = sliderN.value();
     // Minimum number of moves (2^n) - 1
-    totalMoves = (1 << n) - 1;
+    totalMoves = BigInt(2 ** n) - 1n;
 
     // Draw size (adjusts the size of all disks so that they fit within a 150x300 space)
     towerWidth = 150/n;
@@ -139,7 +140,7 @@ function setValues(){
     // Initialize values
     towers = [[],[],[]];
     colors = {};
-    actualMove = 0;
+    actualMove = 0n;
     action = "None";
 
 
@@ -158,5 +159,5 @@ function setValues(){
 }
 
 function start(){
-    if(actualMove == 0) actualMove = 1;
+    if(actualMove == 0) actualMove = 1n;
 }
